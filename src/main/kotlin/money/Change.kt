@@ -2,8 +2,9 @@ import java.util.TreeMap
 
 class Change {
     private val map by lazy {
+        // Sort elements by their minor value in descending order
         TreeMap<MonetaryElement, Int>(Comparator { lhs, rhs ->
-            lhs.minorValue.compareTo(rhs.minorValue)
+            rhs.minorValue.compareTo(lhs.minorValue)
         })
     }
 
@@ -20,6 +21,13 @@ class Change {
 
     fun add(element: MonetaryElement, count: Int): Change {
         return modify(element, count)
+    }
+
+    //Add Change object to the existing Change
+    fun addChange(change: Change){
+        change.getElements().forEach { element ->
+            modify(element, change.getCount(element))
+        }
     }
 
     fun remove(element: MonetaryElement, count: Int): Change {
